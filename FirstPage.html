@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applicant Detail</title>
+    <link rel="shortcut icon" href="../static/user.png" type="image/png">
+    <link rel="stylesheet" href="../static/firstPageStyle.css">
+    <script>
+        function validateForm() {
+            var firstName = document.querySelector('.fname').value;
+            var lastName = document.querySelector('.lname').value;
+            var email = document.querySelector('.email').value;
+            var age = document.querySelector('.age').value;
+            var gender = document.querySelector('input[name="gender"]:checked');
+            var resumeFile = document.querySelector('.resume').value;
+            var openness = document.querySelector('input[name="openness"]').value;
+            var neuroticism = document.querySelector('input[name="neuroticism"]').value;
+            var conscientiousness = document.querySelector('input[name="conscientiousness"]').value;
+            var agreeableness = document.querySelector('input[name="agreeableness"]').value;
+            var extraversion = document.querySelector('input[name="extraversion"]').value;
+
+            if (firstName === "") {
+                alert("First Name is required!");
+                return false;
+            }
+
+            if (lastName === "") {
+                alert("Last Name is required!");
+                return false;
+            }
+
+            if (email === "") {
+                alert("Email is required!");
+                return false;
+            }
+
+            if (age === "") {
+                alert("Age is required!");
+                return false;
+            }
+
+            if (!gender) {
+                alert("Gender is required!");
+                return false;
+            }
+
+            if (resumeFile === "") {
+                alert("Please upload a resume!");
+                return false;
+            }
+
+            if (openness === "") {
+                alert("Rating for 'enjoy new experience or thing (openness)' is required!");
+                return false;
+            }
+
+            if (neuroticism === "") {
+                alert("Rating for 'how often do you feel negativity (neuroticism)' is required!");
+                return false;
+            }
+
+            if (conscientiousness === "") {
+                alert("Rating for 'wishing to do one's work well and thoroughly (conscientiousness)' is required!");
+                return false;
+            }
+
+            if (agreeableness === "") {
+                alert("Rating for 'how much would you like to work with your peers (agreeableness)' is required!");
+                return false;
+            }
+
+            if (extraversion === "") {
+                alert("Rating for 'how outgoing and social interaction you like (extraversion)' is required!");
+                return false;
+            }
+        }
+    </script>
+</head>
+
+<body>
+    {% if reg %}
+    <script>alert("{{ reg }}")</script>
+    {% endif %}
+    <div class="container">
+        <!-- Form container -->
+        <div class="heading">
+            <h1>Personality Prediction</h1>
+        </div>
+        <div class="main">
+            <form method="post" action="/prediction" enctype="multipart/form-data" onsubmit="return validateForm()">
+                <div id="name">
+                    <h3 class="name">Applicant Name</h3>
+                    <input placeholder='First Name' class='fname' name='firstname' type="text">
+                    <input placeholder='Last Name' class='lname' name='lastname' type="text">
+                </div>
+                <h3 class='name'>Email</h3>
+                <input class='email' name='email' type="email">
+
+                <h3 class='name'>Age</h3>
+                <input class='age' name="age" type="number" step="1" min="18" max="60">
+
+                <h3 class="name">Gender</h3>
+                <label class='radio'>
+                    <input type="radio" name='gender' value="male">
+                    <span>Male</span>
+                </label>
+                <label class="radio">
+                    <input type="radio" name='gender' value="female">
+                    <span>Female</span>
+                </label>
+
+                <h3 class="name">Upload Resume</h3>
+                <input class='resume' name='resume' type="file" accept=".pdf,.doc,.docx">
+
+                <div class="Qname">
+                    <h3 class="question"> Give rating 1 to 10 to the following questions </h3>
+                </div>
+
+                <p class="Q">enjoy new experience or thing (openness)</p>
+                <input class='ans' type="number" min="0" max="10" step="1" name="openness" placeholder="1-10">
+                <p class="Q">how often do you feel negativity (neuroticism)</p>
+                <input class='ans' type="number" min="0" max="10" step="1" name="neuroticism" placeholder="1-10">
+                <p class="Q">wishing to do one's work well and thoroughly (conscientiousness)</p>
+                <input class='ans' type="number" min="0" max="10" step="1" name="conscientiousness" placeholder="1-10">
+                <p class="Q">how much would you like to work with your peers (agreeableness)</p>
+                <input class='ans' type="number" min="0" max="10" step="1" name="agreeableness" placeholder="1-10">
+                <p class="Q">how outgoing and social interaction you like (extraversion)</p>
+                <input class='ans' type="number" min="0" max="10" step="1" name="extraversion" placeholder="1-10">
+
+                <button type="submit">Submit</button>
+
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>
